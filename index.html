@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberHR 企業人資管理系統</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <link href="css/variables.css" rel="stylesheet">
+  <link href="css/layout.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar public-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-mark fs-4 mb-0" href="index.html">
+        <i class="fa-solid fa-microchip me-2"></i>CyberHR
+      </a>
+      <button type="button" id="loginTrigger" class="btn btn-neon px-4" data-bs-toggle="modal" data-bs-target="#loginModal">
+        <i class="fa-solid fa-right-to-bracket me-2"></i><span id="loginTriggerText">登入系統</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container py-5">
+      <div class="row align-items-center g-5 py-lg-5">
+        <div class="col-lg-6">
+          <span class="badge rounded-pill text-bg-dark border border-info-subtle font-mono mb-3 px-3 py-2">
+            <i class="fa-solid fa-circle status-success me-2 small"></i>SYSTEM ONLINE
+          </span>
+          <h1 class="display-4 fw-bold mb-3">
+            智慧人資，<br><span class="text-accent">一站式</span>管理全公司
+          </h1>
+          <p class="lead text-secondary mb-4">
+            整合員工檔案、出勤打卡、假勤簽核與薪資結算，並以 AI 離職風險預警協助人資提早掌握團隊狀態。
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <button type="button" class="btn btn-neon btn-lg px-4" data-bs-toggle="modal" data-bs-target="#loginModal">
+              立即體驗<i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+            <a href="#features" class="btn btn-outline-neon btn-lg px-4">了解功能</a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="tech-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="text-secondary small">戰情儀表板預覽</span>
+              <span class="font-mono small text-accent">LIVE</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="tech-card p-3 h-100">
+                  <div class="text-secondary small">在職總人數</div>
+                  <div class="kpi-value font-mono">11</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="tech-card p-3 h-100">
+                  <div class="text-secondary small">今日出勤率</div>
+                  <div class="kpi-value font-mono status-success">92%</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="tech-card risk-card-high p-3 d-flex align-items-center gap-3">
+                  <i class="fa-solid fa-triangle-exclamation status-danger fs-4"></i>
+                  <div class="flex-grow-1">
+                    <div class="fw-semibold">AI 離職風險預警</div>
+                    <div class="text-secondary small">近 30 天遲到次數偏高</div>
+                  </div>
+                  <span class="font-mono fs-4 status-danger">82</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container pb-5">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">核心功能</h2>
+        <p class="text-secondary mb-0">依角色分流，提供管理員、人資與員工專屬工作台</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="tech-card p-4 h-100">
+            <i class="fa-solid fa-user-shield text-accent fs-2 mb-3"></i>
+            <h3 class="h5">帳號與權限</h3>
+            <p class="text-secondary mb-0">角色權限管理、密碼重設與系統稽核日誌。</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="tech-card p-4 h-100">
+            <i class="fa-solid fa-chart-line text-accent fs-2 mb-3"></i>
+            <h3 class="h5">戰情儀表板</h3>
+            <p class="text-secondary mb-0">人力、出勤與薪資指標即時掌握，搭配 AI 風險預警。</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="tech-card p-4 h-100">
+            <i class="fa-solid fa-fingerprint text-accent fs-2 mb-3"></i>
+            <h3 class="h5">線上打卡與請假</h3>
+            <p class="text-secondary mb-0">辦公室或遠端打卡，假單送出後即時同步簽核。</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="tech-card p-4 h-100">
+            <i class="fa-solid fa-file-invoice-dollar text-accent fs-2 mb-3"></i>
+            <h3 class="h5">電子薪資單</h3>
+            <p class="text-secondary mb-0">自動試算假勤扣款，批次發薪並可列印薪資單。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container py-4 text-center text-secondary small border-top border-secondary-subtle">
+    &copy; 2026 CyberHR 企業人資管理系統 · 示範環境
+  </footer>
+
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content tech-card">
+        <form id="loginForm" novalidate>
+          <div class="modal-header border-secondary-subtle">
+            <h2 class="modal-title fs-5" id="loginModalLabel">
+              <i class="fa-solid fa-lock text-accent me-2"></i>登入 CyberHR
+            </h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+          </div>
+          <div class="modal-body">
+            <div id="loginError" class="alert alert-danger d-none" role="alert"></div>
+
+            <div class="mb-3">
+              <label for="empCode" class="form-label">工號</label>
+              <input type="text" class="form-control font-mono" id="empCode" name="emp_code" autocomplete="username" placeholder="例如 EMP-001" required>
+              <div class="invalid-feedback" data-error-for="emp_code"></div>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">密碼</label>
+              <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" placeholder="請輸入密碼" required>
+              <div class="invalid-feedback" data-error-for="password"></div>
+            </div>
+            <button type="submit" id="loginSubmit" class="btn btn-neon w-100">
+              <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>登入
+            </button>
+          </div>
+          <div class="modal-footer border-secondary-subtle d-block">
+            <div class="text-secondary small mb-2 text-center">一鍵帶入測試帳號</div>
+            <div class="d-grid gap-2 d-sm-flex">
+              <button type="button" class="btn btn-outline-neon btn-sm flex-fill quick-login" data-emp-code="ADM-001">
+                <i class="fa-solid fa-user-gear me-1"></i>管理員
+              </button>
+              <button type="button" class="btn btn-outline-neon btn-sm flex-fill quick-login" data-emp-code="HR-001">
+                <i class="fa-solid fa-users-gear me-1"></i>人資
+              </button>
+              <button type="button" class="btn btn-outline-neon btn-sm flex-fill quick-login" data-emp-code="EMP-001">
+                <i class="fa-solid fa-user me-1"></i>一般員工
+              </button>
+            </div>
+            <div class="text-secondary small mt-2 text-center">測試帳號密碼皆為 <span class="font-mono">123456</span></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/services/apiClient.js"></script>
+  <script src="js/services/hrService.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script src="js/pages/indexPage.js"></script>
+</body>
+</html>

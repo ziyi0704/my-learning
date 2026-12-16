@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人資管理中心 · CyberHR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/variables.css" rel="stylesheet">
+  <link href="css/layout.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/print.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="appSidebar" class="app-sidebar"></aside>
+    <div class="app-main">
+      <header id="appTopbar" class="app-topbar d-flex align-items-center"></header>
+      <main class="app-content">
+        <div id="pageNotice" class="alert d-none" role="status"></div>
+        <div id="hrContent" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal fade" id="employeeModal" tabindex="-1" aria-labelledby="employeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content tech-card">
+        <form id="employeeForm">
+          <div class="modal-header border-secondary-subtle"><h2 class="modal-title fs-5" id="employeeModalLabel">員工資料</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button></div>
+          <div class="modal-body">
+            <div id="employeeError" class="alert alert-danger d-none" role="alert"></div>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="employeeCode">工號</label><input id="employeeCode" name="emp_code" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="emp_code"></div></div>
+              <div class="col-md-6"><label class="form-label" for="employeeName">姓名</label><input id="employeeName" name="name" class="form-control" required><div class="invalid-feedback" data-error-for="name"></div></div>
+              <div class="col-md-6"><label class="form-label" for="employeeDepartment">部門</label><input id="employeeDepartment" name="department" class="form-control" required><div class="invalid-feedback" data-error-for="department"></div></div>
+              <div class="col-md-6"><label class="form-label" for="employeeRole">職稱</label><input id="employeeRole" name="role" class="form-control" required><div class="invalid-feedback" data-error-for="role"></div></div>
+              <div class="col-md-6"><label class="form-label" for="employeeEmail">電子郵件</label><input id="employeeEmail" name="email" type="email" class="form-control" required><div class="invalid-feedback" data-error-for="email"></div></div>
+              <div class="col-md-6"><label class="form-label" for="employeeJoinDate">到職日期</label><input id="employeeJoinDate" name="join_date" type="date" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="join_date"></div></div>
+              <div class="col-md-6"><label class="form-label" for="employeeSalary">本薪</label><input id="employeeSalary" name="base_salary" type="number" min="0" step="1" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="base_salary"></div></div>
+              <div class="col-md-6"><label class="form-label" for="employeeQuota">剩餘特休天數</label><input id="employeeQuota" name="annual_leave_quota" type="number" min="0" step="0.5" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="annual_leave_quota"></div></div>
+              <div class="col-md-6"><label class="form-label" for="employeeStatus">狀態</label><select id="employeeStatus" name="status" class="form-select"><option value="active">在職</option><option value="probation">試用</option><option value="resigned">離職／停用</option></select><div class="invalid-feedback" data-error-for="status"></div></div>
+              <div class="col-md-6" id="employeePasswordGroup"><label class="form-label" for="employeePassword">初始密碼</label><input id="employeePassword" name="password" type="password" autocomplete="new-password" class="form-control"><div class="invalid-feedback" data-error-for="password"></div></div>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary-subtle"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button><button type="submit" class="btn btn-neon" id="employeeSubmit">儲存</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="employeeDetails" aria-labelledby="employeeDetailsLabel">
+    <div class="offcanvas-header"><h2 class="offcanvas-title fs-5" id="employeeDetailsLabel">員工個人詳情</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="關閉"></button></div>
+    <div class="offcanvas-body" id="employeeDetailsBody"></div>
+  </div>
+
+  <div class="modal fade" id="payrollModal" tabindex="-1" aria-labelledby="payrollModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content tech-card">
+      <form id="payrollForm">
+        <div class="modal-header border-secondary-subtle"><h2 class="modal-title fs-5" id="payrollModalLabel">調整薪資</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button></div>
+        <div class="modal-body">
+          <div id="payrollError" class="alert alert-danger d-none" role="alert"></div>
+          <p id="payrollEditName" class="text-secondary"></p>
+          <div class="mb-3"><label class="form-label" for="overtimePay">加班費</label><input id="overtimePay" name="overtime_pay" type="number" min="0" step="1" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="overtime_pay"></div></div>
+          <div><label class="form-label" for="payrollBonus">獎金（視為全勤獎金）</label><input id="payrollBonus" name="bonus" type="number" min="0" step="1" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="bonus"></div></div>
+        </div>
+        <div class="modal-footer border-secondary-subtle"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button><button type="submit" id="payrollSubmit" class="btn btn-neon">儲存調整</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="payslipModal" tabindex="-1" aria-labelledby="payslipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content tech-card">
+      <div class="modal-header border-secondary-subtle"><h2 class="modal-title fs-5" id="payslipModalLabel">電子薪資單預覽</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button></div>
+      <div class="modal-body" id="payslipContent"></div>
+      <div class="modal-footer border-secondary-subtle"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">關閉</button><button type="button" id="printPayslip" class="btn btn-neon"><i class="fa-solid fa-print me-2"></i>列印薪資單</button></div>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/services/apiClient.js"></script>
+  <script src="js/services/hrService.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script src="js/components/layout.js"></script>
+  <script src="js/components/payslip.js"></script>
+  <script src="js/views/hrViews.js"></script>
+  <script src="js/pages/hrPage.js"></script>
+</body>
+</html>

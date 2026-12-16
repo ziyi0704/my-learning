@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>員工自助平台 · CyberHR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/variables.css" rel="stylesheet">
+  <link href="css/layout.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/print.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="appSidebar" class="app-sidebar"></aside>
+    <div class="app-main">
+      <header id="appTopbar" class="app-topbar d-flex align-items-center"></header>
+      <main class="app-content">
+        <div id="pageNotice" class="alert d-none" role="status"></div>
+        <div id="employeeContent" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal fade" id="leaveModal" tabindex="-1" aria-labelledby="leaveModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content tech-card">
+        <form id="leaveForm">
+          <div class="modal-header border-secondary-subtle">
+            <h2 class="modal-title fs-5" id="leaveModalLabel">新增請假申請</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+          </div>
+          <div class="modal-body">
+            <div id="leaveError" class="alert alert-danger d-none" role="alert"></div>
+            <div class="mb-3">
+              <label for="leaveType" class="form-label">假別</label>
+              <select id="leaveType" name="leave_type" class="form-select" required>
+                <option value="annual">特休</option><option value="sick">病假</option><option value="personal">事假</option>
+              </select><div class="invalid-feedback" data-error-for="leave_type"></div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6"><label for="leaveStart" class="form-label">開始日期</label><input id="leaveStart" name="start_date" type="date" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="start_date"></div></div>
+              <div class="col-sm-6"><label for="leaveEnd" class="form-label">結束日期</label><input id="leaveEnd" name="end_date" type="date" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="end_date"></div></div>
+            </div>
+            <div class="mb-3"><label for="leaveDays" class="form-label">請假天數</label><input id="leaveDays" name="days" type="number" min="0.5" step="0.5" class="form-control font-mono" required><div class="invalid-feedback" data-error-for="days"></div></div>
+            <div><label for="leaveReason" class="form-label">請假事由</label><textarea id="leaveReason" name="reason" class="form-control" rows="3" required></textarea><div class="invalid-feedback" data-error-for="reason"></div></div>
+          </div>
+          <div class="modal-footer border-secondary-subtle"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button><button type="submit" id="leaveSubmit" class="btn btn-neon">送出申請</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="payslipModal" tabindex="-1" aria-labelledby="payslipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content tech-card">
+        <div class="modal-header border-secondary-subtle"><h2 class="modal-title fs-5" id="payslipModalLabel">電子薪資單預覽</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button></div>
+        <div class="modal-body" id="payslipContent"></div>
+        <div class="modal-footer border-secondary-subtle"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">關閉</button><button type="button" id="printPayslip" class="btn btn-neon"><i class="fa-solid fa-print me-2"></i>列印薪資單</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/services/apiClient.js"></script>
+  <script src="js/services/hrService.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script src="js/components/layout.js"></script>
+  <script src="js/components/payslip.js"></script>
+  <script src="js/views/employeeViews.js"></script>
+  <script src="js/pages/employeePage.js"></script>
+</body>
+</html>

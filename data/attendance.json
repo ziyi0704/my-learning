@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "employee_id": 3,
+    "work_date": "2026-11-26",
+    "clock_in": "08:56:12",
+    "clock_out": null,
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 2,
+    "employee_id": 4,
+    "work_date": "2026-11-26",
+    "clock_in": "09:12:04",
+    "clock_out": null,
+    "location": "remote",
+    "status": "late"
+  },
+  {
+    "id": 3,
+    "employee_id": 5,
+    "work_date": "2026-11-26",
+    "clock_in": "08:48:31",
+    "clock_out": null,
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 4,
+    "employee_id": 6,
+    "work_date": "2026-11-26",
+    "clock_in": "09:04:17",
+    "clock_out": null,
+    "location": "office",
+    "status": "late"
+  },
+  {
+    "id": 5,
+    "employee_id": 7,
+    "work_date": "2026-11-26",
+    "clock_in": "08:59:43",
+    "clock_out": null,
+    "location": "remote",
+    "status": "normal"
+  },
+  {
+    "id": 6,
+    "employee_id": 8,
+    "work_date": "2026-11-26",
+    "clock_in": "08:42:09",
+    "clock_out": null,
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 7,
+    "employee_id": 9,
+    "work_date": "2026-11-26",
+    "clock_in": "09:18:55",
+    "clock_out": null,
+    "location": "remote",
+    "status": "late"
+  },
+  {
+    "id": 8,
+    "employee_id": 10,
+    "work_date": "2026-11-26",
+    "clock_in": "08:57:26",
+    "clock_out": null,
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 9,
+    "employee_id": 11,
+    "work_date": "2026-11-26",
+    "clock_in": "08:51:38",
+    "clock_out": null,
+    "location": "remote",
+    "status": "normal"
+  },
+  {
+    "id": 10,
+    "employee_id": 2,
+    "work_date": "2026-11-26",
+    "clock_in": "08:45:00",
+    "clock_out": null,
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 11,
+    "employee_id": 3,
+    "work_date": "2026-11-25",
+    "clock_in": "08:54:20",
+    "clock_out": "17:42:11",
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 12,
+    "employee_id": 4,
+    "work_date": "2026-11-25",
+    "clock_in": "09:11:02",
+    "clock_out": "18:03:45",
+    "location": "remote",
+    "status": "late"
+  },
+  {
+    "id": 13,
+    "employee_id": 5,
+    "work_date": "2026-11-25",
+    "clock_in": "08:50:16",
+    "clock_out": "18:12:08",
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 14,
+    "employee_id": 6,
+    "work_date": "2026-11-25",
+    "clock_in": "09:07:33",
+    "clock_out": "17:55:21",
+    "location": "office",
+    "status": "late"
+  },
+  {
+    "id": 15,
+    "employee_id": 7,
+    "work_date": "2026-11-25",
+    "clock_in": "08:58:42",
+    "clock_out": "17:34:06",
+    "location": "remote",
+    "status": "normal"
+  },
+  {
+    "id": 16,
+    "employee_id": 8,
+    "work_date": "2026-11-25",
+    "clock_in": "08:46:53",
+    "clock_out": "17:20:17",
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 17,
+    "employee_id": 9,
+    "work_date": "2026-11-25",
+    "clock_in": "09:14:29",
+    "clock_out": "18:01:53",
+    "location": "remote",
+    "status": "late"
+  },
+  {
+    "id": 18,
+    "employee_id": 10,
+    "work_date": "2026-11-25",
+    "clock_in": "08:59:05",
+    "clock_out": "17:40:48",
+    "location": "office",
+    "status": "normal"
+  },
+  {
+    "id": 19,
+    "employee_id": 11,
+    "work_date": "2026-11-25",
+    "clock_in": "08:52:31",
+    "clock_out": "17:48:32",
+    "location": "remote",
+    "status": "normal"
+  },
+  {
+    "id": 20,
+    "employee_id": 2,
+    "work_date": "2026-11-25",
+    "clock_in": "08:43:18",
+    "clock_out": "17:31:44",
+    "location": "office",
+    "status": "normal"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "risk_predictions": [
+    {
+      "employee_id": 9,
+      "risk_score": 82,
+      "risk_level": "high",
+      "key_factors": [
+        "近30天遲到次數偏高",
+        "加班時數連續兩月超過上限"
+      ]
+    },
+    {
+      "employee_id": 6,
+      "risk_score": 58,
+      "risk_level": "medium",
+      "key_factors": [
+        "近期出勤時間波動增加",
+        "近三個月職務滿意度回饋下降"
+      ]
+    },
+    {
+      "employee_id": 4,
+      "risk_score": 34,
+      "risk_level": "low",
+      "key_factors": [
+        "專案期間加班時數略高",
+        "近期出勤狀況穩定"
+      ]
+    },
+    {
+      "employee_id": 7,
+      "risk_score": 21,
+      "risk_level": "low",
+      "key_factors": [
+        "出勤與工作負荷維持穩定"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+:root,
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #070b14;
+  --bg-secondary: #0d1322;
+  --accent-cyan: #00f0ff;
+  --accent-blue: #38bdf8;
+  --status-success: #10b981;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+  --bs-body-bg: var(--bg-primary);
+  --bs-body-color: #e2e8f0;
+  --bs-emphasis-color: #f8fafc;
+  --bs-secondary-color: #94a3b8;
+  --bs-tertiary-color: #64748b;
+  --bs-secondary-bg: var(--bg-secondary);
+  --bs-tertiary-bg: #111a2d;
+  --bs-border-color: rgba(148, 163, 184, 0.2);
+  --bs-primary: var(--accent-blue);
+  --bs-primary-rgb: 56, 189, 248;
+  --bs-success: var(--status-success);
+  --bs-warning: var(--status-warning);
+  --bs-danger: var(--status-danger);
+  --bs-link-color: var(--accent-cyan);
+  --bs-link-hover-color: #7df7ff;
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1rem;
+  --bs-border-radius-xl: 1.25rem;
+}
+
+* {
+  scrollbar-color: #334155 var(--bg-primary);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(0, 240, 255, 0.08), transparent 34rem),
+    var(--bg-primary);
+  font-family: Inter, "Noto Sans TC", sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-accent {
+  color: var(--accent-cyan) !important;
+}

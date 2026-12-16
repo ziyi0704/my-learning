@@ -1,0 +1,118 @@
+.tech-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 1rem;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+
+.btn-neon {
+  --bs-btn-color: #06121a;
+  --bs-btn-bg: var(--accent-cyan);
+  --bs-btn-border-color: var(--accent-cyan);
+  --bs-btn-hover-color: #06121a;
+  --bs-btn-hover-bg: #7df7ff;
+  --bs-btn-hover-border-color: #7df7ff;
+  --bs-btn-active-color: #06121a;
+  --bs-btn-active-bg: #7df7ff;
+  --bs-btn-active-border-color: #7df7ff;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.3), 0 0 28px rgba(0, 240, 255, 0.16);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.btn-neon:hover {
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.48), 0 0 36px rgba(0, 240, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.btn-outline-neon {
+  --bs-btn-color: var(--accent-cyan);
+  --bs-btn-border-color: rgba(0, 240, 255, 0.55);
+  --bs-btn-hover-color: #06121a;
+  --bs-btn-hover-bg: var(--accent-cyan);
+  --bs-btn-hover-border-color: var(--accent-cyan);
+  --bs-btn-active-color: #06121a;
+  --bs-btn-active-bg: var(--accent-cyan);
+  --bs-btn-active-border-color: var(--accent-cyan);
+}
+
+.kpi-value {
+  color: #f8fafc;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.table-tech {
+  --bs-table-bg: transparent;
+  --bs-table-color: #cbd5e1;
+  --bs-table-border-color: rgba(148, 163, 184, 0.14);
+  --bs-table-hover-bg: rgba(56, 189, 248, 0.06);
+  --bs-table-hover-color: #f8fafc;
+}
+
+.table-tech thead th {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-success {
+  color: var(--status-success);
+}
+
+.status-warning {
+  color: var(--status-warning);
+}
+
+.status-danger {
+  color: var(--status-danger);
+}
+
+.risk-card-high {
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: inset 3px 0 var(--status-danger);
+}
+
+.risk-card-medium {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: inset 3px 0 var(--status-warning);
+}
+
+.payslip {
+  color: #172033;
+  background: #fff;
+  border: 1px solid #dbe2ea;
+  border-radius: 0.75rem;
+}
+
+.payslip .payslip-heading {
+  color: #0f172a;
+  border-bottom: 2px solid #0f172a;
+}
+
+.payslip .payslip-muted {
+  color: #64748b;
+}
+
+.payslip .payslip-total {
+  color: #0f172a;
+  border-top: 1px solid #cbd5e1;
+}
+
+.form-control,
+.form-select {
+  color: var(--bs-body-color);
+  background-color: rgba(7, 11, 20, 0.68);
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: rgba(7, 11, 20, 0.9);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.18);
+}

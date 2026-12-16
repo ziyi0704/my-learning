@@ -1,0 +1,87 @@
+@media print {
+  :root,
+  [data-bs-theme="dark"] {
+    color-scheme: light;
+    --bs-body-bg: #fff;
+    --bs-body-color: #172033;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 0;
+    color: #172033 !important;
+    background: #fff !important;
+    font-family: Arial, "Noto Sans TC", sans-serif !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #payslipModal,
+  #payslipModal .modal-dialog,
+  #payslipModal .modal-content,
+  #payslipModal .modal-body {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .payslip,
+  .payslip * {
+    visibility: visible !important;
+  }
+
+  .payslip {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    padding: 1.5rem !important;
+    color: #172033 !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .payslip .payslip-heading,
+  .payslip .payslip-total {
+    color: #0f172a !important;
+  }
+
+  .payslip .payslip-muted {
+    color: #64748b !important;
+  }
+
+  .payslip .font-mono {
+    font-family: "Courier New", monospace !important;
+  }
+
+  .no-print,
+  .modal-backdrop,
+  .btn,
+  nav,
+  aside,
+  header,
+  footer {
+    display: none !important;
+  }
+
+  .table {
+    --bs-table-bg: #fff;
+    --bs-table-color: #172033;
+    --bs-table-border-color: #cbd5e1;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+}
